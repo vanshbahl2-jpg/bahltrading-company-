@@ -1,0 +1,14 @@
+(() => {
+ const c=window.BAHL_CONFIG||{}, ok=c.supabaseUrl&&!c.supabaseUrl.includes("YOUR_")&&c.supabaseAnonKey&&!c.supabaseAnonKey.includes("YOUR_");
+ const db=ok&&window.supabase?window.supabase.createClient(c.supabaseUrl,c.supabaseAnonKey):null;
+ const $=id=>document.getElementById(id);let products=[];
+ if(!db){$("loginStatus").textContent="Database not configured. Complete config.js and Supabase SQL setup first."; $("loginForm").querySelector("button").disabled=true;return;}
+ async function session(){const {data}=await db.auth.getSession();if(data.session)showDashboard();}
+ async function showDashboard(){$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");await load();}
+ async function load(){const {data,error}=await db.from("products").select("*").order("sort_order");if(error){$("adminStatus").textContent=error.message;return;}products=data||[];$("adminRows").innerHTML=products.map(p=>`<tr><td>${p.name}</td><td>${p.unit}</td><td><input type="number" min="0" step=".01" id="rate-${p.id}" value="${p.rate??""}" placeholder="Enter rate"></td><td><input type="checkbox" id="active-${p.id}" ${p.active?"checked":""}></td><td><button class="admin-btn" data-save="${p.id}">Save</button></td></tr>`).join("");document.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>save(b.dataset.save));}
+ async function save(id){const rate=$("rate-"+id).value;const active=$("active-"+id).checked;const {error}=await db.from("products").update({rate:rate===""?null:Number(rate),active,updated_at:new Date().toISOString()}).eq("id",id);$("adminStatus").textContent=error?"Save failed: "+error.message:"Rate updated successfully. Customer website will show the new rate."; }
+ $("loginForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const {error}=await db.auth.signInWithPassword({email:f.get("email"),password:f.get("password")});$("loginStatus").textContent=error?error.message:"Signed in.";if(!error)showDashboard();};
+ $("logout").onclick=async()=>{await db.auth.signOut();$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden");};
+ $("deliveryForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const entries=[["delivery_charge",f.get("delivery_charge")],["minimum_order",f.get("minimum_order")],["delivery_note",f.get("delivery_note")]];for(const [key,value] of entries){const {error}=await db.from("settings").upsert({key,value:String(value??"")});if(error){$("adminStatus").textContent=error.message;return;}}$("adminStatus").textContent="Delivery settings saved.";};
+ session();
+})();
