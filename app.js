@@ -14,16 +14,15 @@
   const $ = id => document.getElementById(id);
   const money = n => n == null ? "Ask for rate" : "₹" + Number(n).toLocaleString("en-IN",{maximumFractionDigits:2});
   const safe = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  async function function loadProducts() {
+  function loadProducts() {
   products = fallbackProducts;
 
   $("rateStatus").innerHTML =
     '<span class="live-dot"></span> DAILY RATES ' +
-    '<b>Contact us on WhatsApp for today's latest rates.</b>';
+    '<b>Contact us on WhatsApp for today\'s latest rates.</b>';
 
   renderProducts();
   renderRates();
-}
   }
   function renderProducts(){
     $("productGrid").innerHTML=products.map(p=>`<article class="product-card"><div class="product-visual ${safe(p.kind||"")}"></div><small>${safe(p.category||"STEEL PRODUCT")}</small><h3>${safe(p.name)}</h3><div class="product-meta"><span>Per ${safe(p.unit||"kg")}</span><span class="product-price">${money(p.rate)}</span></div><button class="add-button" data-add="${safe(p.id)}">+ Add to requirement</button></article>`).join("");
