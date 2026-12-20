@@ -30,7 +30,6 @@
   }
   function renderRates(){
     $("ratesBody").innerHTML=products.map(p=>`<tr><td>${safe(p.name)}</td><td>Per ${safe(p.unit||"kg")}</td><td>${money(p.rate)}</td></tr>`).join("");
-    if(db) $("rateStatus").innerHTML='<span class="live-dot"></span> DAILY RATES <b>Latest available rates loaded</b>';
   }
   function addToCart(id){const p=products.find(x=>String(x.id)===String(id));if(!p)return;const line=cart.find(x=>x.id===id);if(line)line.qty++;else cart.push({id:p.id,qty:1});renderCart();openCart();}
   function renderCart(){

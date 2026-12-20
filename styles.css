@@ -153,3 +153,26 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
   margin:8px 0;
   font-size:14px;
 }
+
+/* BAHL TRADING COMPANY BRAND BANNER */
+.brand-banner {
+  width: 100%;
+  overflow: hidden;
+  background: #071321;
+  line-height: 0;
+}
+
+.brand-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 700px) {
+  .brand-banner img {
+    width: 100%;
+    height: auto;
+  }
+}
