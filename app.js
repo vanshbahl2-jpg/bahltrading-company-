@@ -85,7 +85,7 @@
 
   const whatsappUrl =
     "https://wa.me/" +
-    (cfg.whatsappNumber || "919837210856") +
+    (cfg.whatsappNumber || "919219532231") +
     "?text=" +
     encodeURIComponent(message);
 

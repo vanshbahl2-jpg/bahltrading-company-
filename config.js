@@ -1,3 +1,3 @@
 window.BAHL_CONFIG = {
-  whatsappNumber: "919837210856"
+  whatsappNumber: "919219532231"
 };

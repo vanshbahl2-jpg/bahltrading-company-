@@ -20,7 +20,7 @@ A responsive steel-trading storefront with CSS 3D product visuals, daily rates, 
 7. Publish the folder to your static hosting provider (GitHub Pages, Netlify, or your existing host).
 
 ## Important notes
-- The WhatsApp order number is configured as `919837210856`.
+- The WhatsApp order number is configured as `919219532231`.
 - Orders are stored in Supabase before the WhatsApp tab opens. A database failure stops checkout rather than silently losing the order.
 - Rates are blank until the business enters them in the admin dashboard. Do not publish guessed rates.
 - The initial delivery settings form stores settings for later operational use; delivery charges and area eligibility still need to be confirmed by staff on WhatsApp.
